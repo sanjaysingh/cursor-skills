@@ -2,6 +2,13 @@
 
 Personal Agent Skills for Cursor IDE, managed in version control and installed to `~/.cursor/skills/`.
 
+## Location
+
+On this machine, this repo is at:
+- **`/Users/sanjay/cursor-control-plane/cursor-skills/`** (workspace parent)
+
+For other machines, clone to `~/cursor-skills` or anywhere you prefer.
+
 ## Available Skills
 
 | Skill | Description |
@@ -10,7 +17,14 @@ Personal Agent Skills for Cursor IDE, managed in version control and installed t
 
 ## Installation
 
-### First Time Setup
+### On This Machine (workspace parent)
+
+```bash
+cd /Users/sanjay/cursor-control-plane/cursor-skills
+./install.sh
+```
+
+### On Other Machines
 
 ```bash
 # Clone this repository
