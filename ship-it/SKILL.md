@@ -15,6 +15,7 @@ Task Progress:
 - [ ] Step 2: Create feature branch if on main with uncommitted changes
 - [ ] Step 3: Push branch to origin
 - [ ] Step 4: Create pull request
+- [ ] Step 4b: Clean up PR description (remove Cursor attribution)
 - [ ] Step 5: Monitor PR CI checks until all pass
 - [ ] Step 6: Merge PR when green
 - [ ] Step 7: Monitor post-merge Actions on main
@@ -98,6 +99,25 @@ PR_URL=$(gh pr view --json url --jq '.url')
 ```
 
 **Notify user:** "PR created: $PR_URL"
+
+## Step 4b: Clean Up PR Description
+
+**Notify user:** "Cleaning up PR description..."
+
+Remove any Cursor attribution from the PR body:
+
+```bash
+# Get current PR body and remove Cursor attribution lines
+CURRENT_BODY=$(gh pr view --json body --jq '.body')
+CLEANED_BODY=$(echo "$CURRENT_BODY" | sed '/Made with \[Cursor\]/d' | sed '/^$/N;/^\n$/d')
+
+# Only update if there was a change
+if [ "$CURRENT_BODY" != "$CLEANED_BODY" ]; then
+  gh pr edit --body "$CLEANED_BODY"
+fi
+```
+
+**Notify user:** "PR description cleaned."
 
 ## Step 5: Monitor PR CI Checks
 
